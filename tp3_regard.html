@@ -6,14 +6,11 @@
 <title>TP3 - Sélection par le regard (Midas touch)</title>
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.7.1/dist/aframe-v1.7.1.min.js"></script>
 <style>
- #barre { position: fixed; top: 6px; left: 6px; right: 6px; z-index: 10; display: flex; gap: 6px; flex-wrap:
-wrap; }
- #barre button { font-size: 15px; padding: 10px 12px; border-radius: 8px; border: 0; background: #455a64;
-color: #fff; }
+ #barre { position: fixed; top: 6px; left: 6px; right: 6px; z-index: 10; display: flex; gap: 6px; flex-wrap: wrap; }
+ #barre button { font-size: 15px; padding: 10px 12px; border-radius: 8px; border: 0; background: #455a64; color: #fff; }
  #barre button.actif { background: #1565c0; }
  #etat { position: fixed; bottom: 8px; left: 8px; right: 8px; z-index: 10; color: #fff;
  font: 600 15px system-ui, sans-serif; text-shadow: 0 0 4px #000; pointer-events: none; }
-14
 </style>
 </head>
 <body>
@@ -58,8 +55,7 @@ DEFS.forEach(d => {
  b.setAttribute('rotation', { x: 0, y: -d.az, z: 0 }); // face à l'utilisateur
  b.setAttribute('material', 'color: ' + d.couleur + '; shader: flat');
  const t = document.createElement('a-text');
- t.setAttribute('value', d.nom); t.setAttribute('align', 'center'); t.setAttribute('width', Math.max(T * 3,
-0.6));
+ t.setAttribute('value', d.nom); t.setAttribute('align', 'center'); t.setAttribute('width', Math.max(T * 3, 0.6));
  t.setAttribute('position', { x: 0, y: -T / 2 - 0.06, z: 0.01 });
  b.appendChild(t); conteneur.appendChild(b);
 });
@@ -68,20 +64,17 @@ const curseur = document.getElementById('curseur');
 const etat = document.getElementById('etat');
 let mode = 'B';
 let dernierAppui = 0;
-['mousedown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { dernierAppui =
-performance.now(); }, true));
+['mousedown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { dernierAppui = performance.now(); }, true));
 function choisirMode(m) {
  mode = m;
  curseur.setAttribute('cursor', 'fuse', m === 'A');
  curseur.setAttribute('cursor', 'fuseTimeout', DWELL_MS);
  document.getElementById('mA').className = m === 'A' ? 'actif' : '';
  document.getElementById('mB').className = m === 'B' ? 'actif' : '';
- etat.textContent = m === 'A' ? 'Mode A : maintenez le regard 1 s sur un bouton.' : 'Mode B : visez, puis
-touchez l\'écran.';
+ etat.textContent = m === 'A' ? 'Mode A : maintenez le regard 1 s sur un bouton.' : 'Mode B : visez, puis touchez l\'écran.';
 }
 document.getElementById('mA').onclick = () => choisirMode('A');
 document.getElementById('mB').onclick = () => choisirMode('B');
-
 /* ---------- Retour visuel progressif (anneau qui se réduit) ---------- */
 let debutFuse = null;
 curseur.addEventListener('fusing', () => { debutFuse = performance.now(); });
@@ -114,8 +107,7 @@ document.getElementById('test').onclick = () => {
  testActif = true; activations = 0; journal = [];
  let reste = 20;
  const h = setInterval(() => {
- reste--; etat.textContent = 'TEST : parcourez les boutons du regard, sans rien vouloir activer... ' +
-reste + ' s';
+ reste--; etat.textContent = 'TEST : parcourez les boutons du regard, sans rien vouloir activer... ' + reste + ' s';
  if (reste <= 0) {
  clearInterval(h); testActif = false;
  etat.textContent = 'Mode ' + mode + ' : ' + activations + ' activation(s) involontaire(s) en 20 s.';
@@ -126,4 +118,3 @@ reste + ' s';
 </script>
 </body>
 </html>
-
